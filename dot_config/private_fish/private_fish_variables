@@ -1,5 +1,0 @@
-# This file contains fish universal variable definitions.
-# VERSION: 3.0
-SETUVAR --export SHELL:/bin/zsh
-SETUVAR __fish_initialized:4300
-SETUVAR fish_user_paths:/home/liu/\x2elocal/bin\x1e/usr/lib/ccache\x1e/home/liu/soft/eda/oss\x2dcad\x2dsuite/bin\x1e/home/liu/\x2ecargo/bin
