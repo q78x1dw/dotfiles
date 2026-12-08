@@ -13,7 +13,8 @@ set $right l
 # Your preferred terminal emulator
 set $term foot
 # Your preferred application launcher
-set $menu wmenu-run
+# set $menu wmenu-run
+set $menu rofi -show drun -font "Unifont 12"
 
 include /etc/sway/config-vars.d/*
 
@@ -24,6 +25,7 @@ include /etc/sway/config-vars.d/*
 # package `sway-backgrounds`. Installing this package drops a config file to
 # /etc/sway/config.d/
 # output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
+output * bg ~/Pictures/screensave/steins_gate_0.PNG fill
 #
 # Example configuration:
 #
@@ -31,15 +33,17 @@ include /etc/sway/config-vars.d/*
 #
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
+
 ### Idle configuration
 #
 # Example configuration:
 #
-# exec swayidle -w \
-#          timeout 300 'swaylock -f -c 000000' \
-#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-#          before-sleep 'swaylock -f -c 000000'
-#
+exec swayidle -w --inhibit-dbus \
+        timeout 180 'swaymsg "output * power off"' \
+            resume 'swaymsg "output * power on"' \
+        timeout 360 'systemctl suspend' \
+            before-sleep 'playerctl pause'
+
 # This will lock your screen after 300 seconds of inactivity, then turn off
 # your displays after another 300 seconds, and turn your screens back on when
 # resumed. It will also lock your screen before your computer goes to sleep.
@@ -47,13 +51,13 @@ include /etc/sway/config-vars.d/*
 ### Input configuration
 #
 # Example configuration:
-#
-#   input type:touchpad {
-#       dwt enabled
-#       tap enabled
-#       natural_scroll enabled
-#       middle_emulation enabled
-#   }
+#enabled
+input type:touchpad {
+   dwt enabled
+   tap enabled
+   natural_scroll disabled
+   middle_emulation enabled
+}
 #
 #   input type:keyboard {
 #       xkb_layout "eu"
@@ -61,6 +65,14 @@ include /etc/sway/config-vars.d/*
 #
 # You can also configure each device individually.
 # Read `man 5 sway-input` for more information about this section.
+
+### Themes
+# set the cursor size. 48 is too big
+seat seat0 xcursor_theme default 24 
+#
+
+### Input Method & Autoexec
+exec_always --no-startup-id fcitx5 -d
 
 ### Key bindings
 #
@@ -183,16 +195,16 @@ mode "resize" {
     # right will grow the containers width
     # up will shrink the containers height
     # down will grow the containers height
-    bindsym $left resize shrink width 10px
-    bindsym $down resize grow height 10px
-    bindsym $up resize shrink height 10px
-    bindsym $right resize grow width 10px
+    bindsym $left resize shrink width 16px
+    bindsym $down resize grow height 16px
+    bindsym $up resize shrink height 16px
+    bindsym $right resize grow width 16px
 
     # Ditto, with arrow keys
-    bindsym Left resize shrink width 10px
-    bindsym Down resize grow height 10px
-    bindsym Up resize shrink height 10px
-    bindsym Right resize grow width 10px
+    bindsym Left resize shrink width 16px
+    bindsym Down resize grow height 16px
+    bindsym Up resize shrink height 16px
+    bindsym Right resize grow width 16px
 
     # Return to default mode
     bindsym Return mode "default"

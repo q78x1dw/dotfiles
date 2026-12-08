@@ -1,7 +1,7 @@
-
+#!/usr/bin/env sh
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='vim'
+  export EDITOR='nano'
 else
   export EDITOR='nvim'
 fi
@@ -9,19 +9,25 @@ fi
 #将XDG_DATA_DIRS环境变量设置为/var/lib/flatpak/exports/share和/home/ripo/.local/share/flatpak/exports/share两条路径
 export XDG_DATA_DIRS="$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:/home/ripo/.local/share/flatpak/exports/share" 
 
-export PATH="/usr/lib/ccache:$PATH:\
+export PATH="/usr/lib/ccache:\
 /home/liu/soft/eda/oss-cad-suite/bin:\
-/home/liu/.local/bin\
+/home/liu/.local/bin:\
+/home/liu/.cache/scalacli/local-repo/bin/scala-cli:\
+$PATH\
 "
 
 
-source /usr/share/autojump/autojump.sh
+export QSYS_ROOTDIR="/home/liu/altera_lite/25.1std/quartus/sopc_builder/bin"
 
+# >>> coursier install directory >>>
+export PATH="$PATH:/home/liu/.local/share/coursier/bin"
+# <<< coursier install directory <<<
 
-# CUSTOMIZED #
-#
-# for ysyx's use
-#
+# >>> JVM installed by coursier >>>
+export JAVA_HOME="/home/liu/.cache/coursier/arc/https/github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%252B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz/jdk-17.0.21.1+2"
+export PATH="/home/liu/.cache/coursier/arc/https/github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%252B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz/jdk-17.0.21.1+2/bin:$PATH"
+# <<< JVM installed by coursier <<<
+
 export NEMU_HOME=/home/liu/Documents/ysyx/ysyx-workbench/nemu
 export AM_HOME=/home/liu/Documents/ysyx/ysyx-workbench/abstract-machine
 export NPC_HOME=/home/liu/Documents/ysyx/ysyx-workbench/npc
@@ -33,3 +39,4 @@ export QSYS_ROOTDIR="/home/liu/altera_lite/25.1std/quartus/sopc_builder/bin"
 
 export BENCH_HOME=/home/liu/Documents/ysyx/ysyx-workbench/archbench
 
+export NVM_DIR=/home/liu/.config/nvm
