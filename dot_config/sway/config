@@ -25,7 +25,8 @@ include /etc/sway/config-vars.d/*
 # package `sway-backgrounds`. Installing this package drops a config file to
 # /etc/sway/config.d/
 # output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
-output * bg ~/Pictures/screensave/steins_gate_0.PNG fill
+include ~/.config/sway/wallpaper.conf
+
 #
 # Example configuration:
 #
@@ -73,6 +74,19 @@ seat seat0 xcursor_theme default 24
 
 ### Input Method & Autoexec
 exec_always --no-startup-id fcitx5 -d
+
+### Set some types of windows to floating
+for_window [shell="(?!)xwayland"] floating enable, title_format "[XWayland] %title"
+
+for_window [app_id="(?!)pavucontrol"] floating enable
+for_window [app_id="(?!)fcitx5-config-qt"] floating enable
+
+for_window [window_type="dialog"] floating enable
+for_window [window_role="dialog"] floating enable
+
+for_window [window_role="pop_up"] floating enable
+for_window [window_role="bubble"] floating enable
+for_window [window_type="menu"] floating enable
 
 ### Key bindings
 #
