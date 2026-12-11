@@ -10,33 +10,34 @@ fi
 export XDG_DATA_DIRS="$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:/home/ripo/.local/share/flatpak/exports/share" 
 
 export PATH="/usr/lib/ccache:\
-/home/liu/soft/eda/oss-cad-suite/bin:\
-/home/liu/.local/bin:\
-/home/liu/.cache/scalacli/local-repo/bin/scala-cli:\
+$HOME/soft/eda/oss-cad-suite/bin:\
+$HOME/.local/bin:\
+$HOME/.cache/scalacli/local-repo/bin/scala-cli:\
+$HOME/soft/PL/lua-language-server-3.19.2-linux-x64/bin:\
 $PATH\
 "
 
 
-export QSYS_ROOTDIR="/home/liu/altera_lite/25.1std/quartus/sopc_builder/bin"
+export QSYS_ROOTDIR="$HOME/altera_lite/25.1std/quartus/sopc_builder/bin"
 
 # >>> coursier install directory >>>
-export PATH="$PATH:/home/liu/.local/share/coursier/bin"
+export PATH="$PATH:$HOME/.local/share/coursier/bin"
 # <<< coursier install directory <<<
 
 # >>> JVM installed by coursier >>>
-export JAVA_HOME="/home/liu/.cache/coursier/arc/https/github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%252B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz/jdk-17.0.21.1+2"
-export PATH="/home/liu/.cache/coursier/arc/https/github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%252B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz/jdk-17.0.21.1+2/bin:$PATH"
+export JAVA_HOME="$HOME/.cache/coursier/arc/https/github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%252B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz/jdk-17.0.21.1+2"
+export PATH="$HOME/.cache/coursier/arc/https/github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%252B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz/jdk-17.0.21.1+2/bin:$PATH"
 # <<< JVM installed by coursier <<<
 
-export NEMU_HOME=/home/liu/Documents/ysyx/ysyx-workbench/nemu
-export AM_HOME=/home/liu/Documents/ysyx/ysyx-workbench/abstract-machine
-export NPC_HOME=/home/liu/Documents/ysyx/ysyx-workbench/npc
-export NVBOARD_HOME=/home/liu/Documents/ysyx/ysyx-workbench/nvboard
-export AM_KERNELS_HOME=/home/liu/Documents/ysyx/ysyx-workbench/am-kernels
+export NEMU_HOME=$HOME/Documents/ysyx/ysyx-workbench/nemu
+export AM_HOME=$HOME/Documents/ysyx/ysyx-workbench/abstract-machine
+export NPC_HOME=$HOME/Documents/ysyx/ysyx-workbench/npc
+export NVBOARD_HOME=$HOME/Documents/ysyx/ysyx-workbench/nvboard
+export AM_KERNELS_HOME=$HOME/Documents/ysyx/ysyx-workbench/am-kernels
 
-export STM32_PRG_PATH=/home/liu/STM32Cube/Programmer/bin
-export QSYS_ROOTDIR="/home/liu/altera_lite/25.1std/quartus/sopc_builder/bin"
+export STM32_PRG_PATH=$HOME/STM32Cube/Programmer/bin
+export QSYS_ROOTDIR="$HOME/altera_lite/25.1std/quartus/sopc_builder/bin"
 
-export BENCH_HOME=/home/liu/Documents/ysyx/ysyx-workbench/archbench
+export BENCH_HOME=$HOME/Documents/ysyx/ysyx-workbench/archbench
 
-export NVM_DIR=/home/liu/.config/nvm
+export NVM_DIR=$HOME/.config/nvm
