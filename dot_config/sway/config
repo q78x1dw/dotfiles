@@ -14,7 +14,8 @@ set $right l
 set $term foot
 # Your preferred application launcher
 # set $menu wmenu-run
-set $menu rofi -show drun -font "Unifont 12"
+set $menu_drun rofi -show drun -font "Unifont 12"
+set $menu_window rofi -show window -font "Unifont 12"
 
 ### title bar font
 font Unifont 12
@@ -27,6 +28,7 @@ include /etc/sway/config-vars.d/*
 # package `sway-backgrounds`. Installing this package drops a config file to
 # /etc/sway/config.d/
 # output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
+include ~/.config/sway/output.conf
 include ~/.config/sway/wallpaper.conf
 
 #
@@ -71,7 +73,8 @@ include ~/.config/sway/for_windows.conf
     bindsym $mod+Shift+q kill
 
     # Start your launcher
-    bindsym $mod+d exec $menu
+    bindsym $mod+d exec $menu_drun
+    bindsym $mod+m exec $menu_window
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
